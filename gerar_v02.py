@@ -653,7 +653,7 @@ def gerar_ossp_academia():
     )
 
     adicionar_referencias_abnt(doc)
-    doc.save("OSSP_Academia_Terceiraldade_RowanFalcao.docx")
+    doc.save("OSSP_Academia_TerceiraIdade_RowanFalcao.docx")
 
 
 if __name__ == "__main__":
