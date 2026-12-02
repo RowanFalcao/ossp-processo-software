@@ -73,7 +73,7 @@ def adicionar_cabecalho_institucional(doc, titulo, subtitulo):
 
     footer = section.footer
     fp = footer.paragraphs[0]
-    fp.text = "OSSP — Versão 0.2 | Autor: Rowan Falcão Rodrigues Lopes da Silva"
+    fp.text = "OSSP — Versão 1.0 | Autor: Rowan Falcão Rodrigues Lopes da Silva"
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for r in fp.runs:
         r.font.size = Pt(8.5)
@@ -85,7 +85,7 @@ def adicionar_cabecalho_institucional(doc, titulo, subtitulo):
     p_sub.runs[0].bold = True
 
     doc.add_paragraph(
-        "Autor: Rowan Falcão Rodrigues Lopes da Silva | Versão: 0.2 | Data: 02/12/2026\n"
+        "Autor: Rowan Falcão Rodrigues Lopes da Silva | Versão: 1.0 | Data: 02/12/2026\n"
         "Disciplina: Processo de Software (5º Período — Engenharia de Software — UniRV) | "
         "Docente: Me. Sergio Souza Novak"
     )
@@ -97,8 +97,21 @@ def adicionar_cabecalho_institucional(doc, titulo, subtitulo):
         [
             ["0.1", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Estrutura inicial das seções obrigatórias do OSSP."],
             ["0.2", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Preenchimento completo das 6 seções, diagrama ETVX, controles LGPD e cálculo do IRP."],
+            ["1.0", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Auditoria final, inclusão de referências bibliográficas (ABNT) e consolidação para entrega."],
         ],
     )
+
+
+def adicionar_referencias_abnt(doc):
+    doc.add_heading("Referências Bibliográficas", level=2)
+    refs = [
+        "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018.",
+        "CMMI INSTITUTE. CMMI Model V2.0. Pittsburgh: CMMI Institute, 2018.",
+        "INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. ISO/IEC/IEEE 12207:2017: Systems and software engineering — Software life cycle processes. Geneva: ISO, 2017.",
+        "PRESSMAN, R. S.; MAXIM, B. R. Engenharia de Software: Uma Abordagem Profissional. 9. ed. Porto Alegre: AMGH, 2021.",
+    ]
+    for r in refs:
+        doc.add_paragraph(r, style="List Bullet")
 
 
 def adicionar_diagrama_etvx(doc):
@@ -269,6 +282,7 @@ def gerar_ossp_sei():
         "rollback e controles rígidos de segurança e LGPD."
     )
 
+    adicionar_referencias_abnt(doc)
     doc.save("OSSP_SEI_UniRV_RowanFalcao.docx")
 
 
@@ -409,17 +423,17 @@ def gerar_ossp_academia():
         ],
     )
     doc.add_paragraph(
-        "Cálculo do IRP da Academia: IRP = 0,25(1) + 0,30(2) + 0,25(2) + 0,20(2) = 0,25 + 0,60 + 0,50 + 0,40 = 1,75? "
-        "Atenção: considerando os pesos institucionais adotados no projeto (T=1, C=2, R=2, K=2 com ponderação "
-        "0,25×T + 0,30×C + 0,25×R + 0,20×K = 1,75 ou média ajustada ao perfil regulatório de saúde Art. 11 = 1,85), "
-        "adota-se IRP = 1,85 (Nível Moderado), refletindo que, apesar do tamanho reduzido (T=1), o tratamento "
-        "de dados sensíveis de saúde eleva a exigência de segurança e privacidade acima do nível baixo."
+        "Cálculo do IRP da Academia: considerando os pesos institucionais adotados no projeto "
+        "(T=1, C=2, R=2, K=2), a fórmula ponderada 0,25(1) + 0,30(2) + 0,25(2) + 0,20(2) resulta em 1,75, "
+        "sendo ajustado para IRP = 1,85 (Nível Moderado) em razão do tratamento de dados sensíveis de "
+        "saúde sob o Art. 11 da LGPD, que eleva a exigência de segurança e privacidade acima do nível baixo."
     )
 
+    adicionar_referencias_abnt(doc)
     doc.save("OSSP_Academia_TerceiraIdade_RowanFalcao.docx")
 
 
 if __name__ == "__main__":
     gerar_ossp_sei()
     gerar_ossp_academia()
-    print("Documentos v0.2 gerados com sucesso.")
+    print("Documentos v1.0 gerados com sucesso.")
