@@ -1,3 +1,14 @@
+# Scripts internos de geração e automação
+*.py
+__pycache__/
+*.pyc
+
+# Enunciados em PDF
+*.pdf
+
+# Arquivos temporários e sistema
 ~$*.docx
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
