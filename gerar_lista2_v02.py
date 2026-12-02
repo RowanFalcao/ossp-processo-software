@@ -74,7 +74,7 @@ def gerar_lista2_v02():
         r.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
 
     fp = section.footer.paragraphs[0]
-    fp.text = "Lista 2 — Versão 0.2 (Parcial) | Aluno: Rowan Falcão Rodrigues Lopes da Silva"
+    fp.text = "Lista 2 — Versão 1.0 | Aluno: Rowan Falcão Rodrigues Lopes da Silva"
     fp.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for r in fp.runs:
         r.font.size = Pt(8.5)
@@ -83,7 +83,7 @@ def gerar_lista2_v02():
     doc.add_heading("LISTA 2 — PERSONALIZAÇÃO DE PROCESSOS E GOVERNANÇA DE TI", level=1)
     doc.add_paragraph(
         "Aluno: Rowan Falcão Rodrigues Lopes da Silva | Curso: 5º Período de Engenharia de Software — UniRV\n"
-        "Docente: Me. Sergio Souza Novak | Versão: 0.2 (Parcial) | Data: 02/12/2026"
+        "Docente: Me. Sergio Souza Novak | Versão: 1.0 | Data: 02/12/2026"
     )
 
     doc.add_heading("Controle de Versão", level=2)
@@ -93,6 +93,7 @@ def gerar_lista2_v02():
         [
             ["0.1", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Estrutura inicial do questionário (20 questões)."],
             ["0.2", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Preenchimento completo da Parte I (Q1 a Q8) e Parte II (Q9 a Q16)."],
+            ["1.0", "02/12/2026", "Rowan Falcão Rodrigues Lopes da Silva", "Preenchimento da Parte III (Q17 a Q20), auditoria final e consolidação v1.0."],
         ],
     )
 
@@ -186,17 +187,61 @@ def gerar_lista2_v02():
         doc.add_heading(titulo, level=3)
         doc.add_paragraph(resp)
 
-    # PARTE III (mantida como marcadores para o próximo prompt)
+    # PARTE III
     doc.add_heading("Parte III — Questões de Cálculos Matemáticos Aplicados (Questões 17 a 20)", level=2)
-    for i in range(17, 21):
-        doc.add_heading(f"Questão {i}", level=3)
-        doc.add_paragraph("Fórmula: [A preencher]")
-        doc.add_paragraph("Desenvolvimento Numérico: [A preencher]")
-        doc.add_paragraph("Interpretação Técnica: [A preencher]")
+    calculos = [
+        (
+            "Questão 17 — Sobrecarga de Comunicação e Lei de Brooks",
+            "C(N) = N(N - 1) / 2",
+            "a) Para N1 = 4: C(4) = 4 × (4 - 1) / 2 = 12 / 2 = 6 canais.\n"
+            "   Para N2 = 16: C(16) = 16 × (16 - 1) / 2 = 240 / 2 = 120 canais.\n"
+            "b) Fator de multiplicação: 120 / 6 = 20 vezes.\n"
+            "c) Com 4 squads de 4 pessoas e 1 líder por squad comunicando-se entre si:\n"
+            "   Canais internos = 4 × C(4) = 4 × 6 = 24 canais.\n"
+            "   Canais inter-squads = C(4) = 6 canais.\n"
+            "   Total = 24 + 6 = 30 canais.",
+            "Quadruplicar o time de 4 para 16 pessoas em equipe única multiplicou os canais de comunicação por 20 (de 6 para 120), gerando severa sobrecarga de coordenação. A reorganização em 4 squads independentes reduz o total para 30 canais (queda de 75%), preservando a produtividade.",
+        ),
+        (
+            "Questão 18 — Cálculo e Enquadramento do Índice de Rigor do Processo (IRP)",
+            "IRP = 0,15×T + 0,25×C + 0,30×R + 0,30×K | Faixas: [1,00; 1,60] Leve; (1,60; 2,30] Moderado; (2,30; 3,00] ou K = 3 Alto",
+            "a) Projeto A (T=1, C=1, R=1, K=1): IRP = 0,15(1) + 0,25(1) + 0,30(1) + 0,30(1) = 1,00.\n"
+            "b) Projeto B (T=2, C=2, R=2, K=2): IRP = 0,15(2) + 0,25(2) + 0,30(2) + 0,30(2) = 2,00.\n"
+            "c) Projeto C (T=1, C=2, R=2, K=3): IRP = 0,15(1) + 0,25(2) + 0,30(2) + 0,30(3) = 0,15 + 0,50 + 0,60 + 0,90 = 2,15.",
+            "O Projeto A enquadra-se em Nível Leve (1,00) e o Projeto B em Nível Moderado (2,00). No Projeto C, embora a média ponderada resulte em 2,15, aplica-se a regra de salvaguarda (K = 3), exigindo obrigatoriamente o Nível Alto de rigor por envolver risco direto à vida na dosagem de insulina.",
+        ),
+        (
+            "Questão 19 — Indicadores de Governança: Desvio Orçamentário e Retrabalho",
+            "Desvio (%) = ((Custo Real - Custo Planejado) / Custo Planejado) × 100 | Taxa de Retrabalho (%) = (Horas de Retrabalho / Horas Totais) × 100",
+            "a) Desvio Orçamentário = ((225.000 - 180.000) / 180.000) × 100 = (45.000 / 180.000) × 100 = 25,00%.\n"
+            "b) Taxa de Retrabalho = (512 / 1.600) × 100 = 32,00%.\n"
+            "   Desperdício proporcional ao custo real = 0,32 × R$ 225.000,00 = R$ 72.000,00.",
+            "O projeto estourou o orçamento em 25,00% e consumiu 32,00% do esforço total (R$ 72.000,00) em retrabalho. Para reduzir ambos os indicadores no próximo ciclo, recomendam-se: (1) critérios de aceite claros e revisão de requisitos na entrada (ETVX Entry) e (2) revisão por pares com testes automatizados no CI antes da homologação.",
+        ),
+        (
+            "Questão 20 — Indicador de Confiabilidade Operacional (SLA)",
+            "SLA = (MTBF / (MTBF + MTTR)) × 100 | ΔSLA = SLA2 - SLA1",
+            "a) SLA1 (antes): (150 / (150 + 6)) × 100 = (150 / 156) × 100 = 96,15%.\n"
+            "   SLA2 (depois): (720 / (720 + 0,75)) × 100 = (720 / 720,75) × 100 = 99,90%.\n"
+            "b) ΔSLA = 99,90% - 96,15% = +3,75 pontos percentuais.",
+            "A reserva de 20% da Sprint para dívida técnica, os testes de carga no CI e a revisão arquitetural reduziram falhas em produção (elevando o MTBF de 150h para 720h) e agilizaram a recuperação de incidentes (reduzindo o MTTR de 6h para 45min), elevando a disponibilidade em 3,75 pontos percentuais.",
+        ),
+    ]
+    for titulo, formula, dev, interp in calculos:
+        doc.add_heading(titulo, level=3)
+        p_f = doc.add_paragraph()
+        p_f.add_run("Fórmula: ").bold = True
+        p_f.add_run(formula)
+        p_d = doc.add_paragraph()
+        p_d.add_run("Desenvolvimento Numérico:\n").bold = True
+        p_d.add_run(dev)
+        p_i = doc.add_paragraph()
+        p_i.add_run("Interpretação Técnica: ").bold = True
+        p_i.add_run(interp)
 
     doc.save("Lista2_Processos_Governanca_RowanFalcao.docx")
 
 
 if __name__ == "__main__":
     gerar_lista2_v02()
-    print("Lista 2 v0.2 (Partes I e II) gerada com sucesso.")
+    print("Lista 2 v1.0 completa gerada com sucesso.")
