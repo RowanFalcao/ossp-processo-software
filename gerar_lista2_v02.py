@@ -1,5 +1,5 @@
 from docx import Document
-from docx.shared import Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
@@ -7,20 +7,32 @@ from docx.oxml.ns import qn
 
 
 def configurar_estilo_base(doc):
-    normal = doc.styles["Normal"]
-    normal.font.name = "Calibri"
-    normal.font.size = Pt(11)
-    normal.paragraph_format.space_after = Pt(6)
-    normal.paragraph_format.line_spacing = 1.15
+    section = doc.sections[0]
+    section.page_width = Cm(21.0)
+    section.page_height = Cm(29.7)
+    section.top_margin = Cm(3.0)
+    section.left_margin = Cm(3.0)
+    section.bottom_margin = Cm(2.0)
+    section.right_margin = Cm(2.0)
 
-    for level, size in [(1, 16), (2, 13), (3, 11.5)]:
+    normal = doc.styles["Normal"]
+    normal.font.name = "Arial"
+    normal.font.size = Pt(12)
+    normal.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+    normal.paragraph_format.space_after = Pt(6)
+    normal.paragraph_format.line_spacing = 1.5
+    normal.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+
+    for level, size in [(1, 14), (2, 12), (3, 12)]:
         h = doc.styles[f"Heading {level}"]
-        h.font.name = "Calibri"
+        h.font.name = "Arial"
         h.font.size = Pt(size)
         h.font.bold = True
-        h.font.color.rgb = RGBColor(0x1B, 0x36, 0x5D)
+        h.font.color.rgb = RGBColor(0x00, 0x00, 0x00)
+        h.paragraph_format.line_spacing = 1.5
         h.paragraph_format.space_before = Pt(12 if level <= 2 else 8)
         h.paragraph_format.space_after = Pt(4)
+        h.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
 
 def sombrear_celula(cell, hex_color):
@@ -238,6 +250,25 @@ def gerar_lista2_v02():
         p_i = doc.add_paragraph()
         p_i.add_run("Interpretação Técnica: ").bold = True
         p_i.add_run(interp)
+
+    doc.add_heading("REFERÊNCIAS", level=2)
+    refs = [
+        "BRASIL. Lei nº 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, 2018.",
+        "BROOKS, Frederick P. The Mythical Man-Month: Essays on Software Engineering. Anniversary Edition. Reading, MA: Addison-Wesley, 1995.",
+        "CMMI INSTITUTE. CMMI Model V2.0: Capability Maturity Model Integration for Development. Pittsburgh: ISACA / CMMI Institute, 2018.",
+        "ISACA. COBIT 2019 Framework: Introduction and Methodology. Schaumburg, IL: ISACA, 2019.",
+        "ISO/IEC. ISO/IEC 38500:2015 — Information technology — Governance of IT for the organization. Geneva: ISO, 2015.",
+        "ISO/IEC/IEEE. ISO/IEC/IEEE 12207:2017 — Systems and software engineering — Software life cycle processes. Geneva: ISO, 2017.",
+        "PRESSMAN, Roger S.; MAXIM, Bruce R. Engenharia de Software: Uma Abordagem Profissional. 9. ed. Porto Alegre: AMGH / McGraw-Hill, 2021.",
+    ]
+    for r in refs:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        p.paragraph_format.line_spacing = 1.0
+        p.paragraph_format.space_after = Pt(12)
+        run = p.add_run(r)
+        run.font.name = "Arial"
+        run.font.size = Pt(12)
 
     doc.save("Lista2_Processos_Governanca_RowanFalcao.docx")
 
